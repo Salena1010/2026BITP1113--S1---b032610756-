@@ -51,7 +51,7 @@ int getScore()
 
 double calculateAverage(int total)
 {
-    return total / 5.0;
+    return total / 5;
 }
 
 char calculateGrade(double average)
@@ -70,8 +70,6 @@ char calculateGrade(double average)
 
 void displayResult(double average, char grade)
 {
-    cout << fixed << setprecision(2);
-
     cout << "Average Score: " << average << endl;
     cout << "Grade: " << grade << endl;
 }
