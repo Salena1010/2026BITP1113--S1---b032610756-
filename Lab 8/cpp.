@@ -1,0 +1,56 @@
+
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+void calculatePopulation(double &population, double birthRate, double deathRate);
+
+int main()
+{
+    double population;
+    int birth, death, years;
+
+    cout << "Enter starting population: ";
+    cin >> population;
+
+    while (population < 2)
+    {
+        cout << "Population must be at least 2. Enter again: ";
+        cin >> population;
+    }
+
+    cout << "Enter annual births: ";
+    cin >> birth;
+
+    cout << "Enter annual deaths: ";
+    cin >> death;
+
+    cout << "Enter number of years: ";
+    cin >> years;
+
+    while (years < 1)
+    {
+        cout << "Years must be at least 1. Enter again: ";
+        cin >> years;
+    }
+
+    double B = static_cast<double>(birth) / population;
+    double D = static_cast<double>(death) / population;
+
+    cout << fixed << setprecision(2);
+    
+    for (int i = 1; i <= years; i++)
+    {
+        calculatePopulation(population, B, D);
+
+        cout << "Year " << i << ": "
+             << population << endl;
+    }
+
+    return 0;
+}
+
+void calculatePopulation(double &population, double birthRate, double deathRate)
+{
+    population = population * (1 + birthRate) * (1 - deathRate);
+}
